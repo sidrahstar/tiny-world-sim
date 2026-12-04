@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiny World — A Living Planet Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" onerror="console.warn('Chart.js CDN unavailable: using built-in charts')"></script>
+</head><body>
+<section id="earthScreen" class="screen on">
+ <canvas id="earthCv"></canvas>
+ <header class="hero"><h1>Tiny World</h1><p>Drag the planet. Pick a glowing marker, or choose a biome, and step into a living ecosystem.</p>
+  <button id="continueBtn" class="btn" hidden>Continue saved world</button></header>
+  <nav id="biomeList" class="biomes"></nav>
+</section>
+<section id="worldScreen" class="screen">
+ <header class="top">
+  <button id="backBtn" class="btn ghost">Planet</button><b id="biomeTitle"></b>
+  <span id="clock" class="clock"></span>
+  <div class="tc"><button id="playBtn" class="btn">Play</button><button id="stepBtn" class="btn ghost">+1 day</button><button id="resetBtn" class="btn ghost">Reset</button>
+   <span class="seg" id="speedSeg"><button data-i="0">1x</button><button data-i="1" class="on">3x</button><button data-i="2">8x</button><button data-i="3">24x</button></span>
+   <button id="saveBtn" class="btn ghost">Save</button></div>
+  <div class="score" id="score"></div>
+ </header>
+ <main class="stage">
+  <div class="view"><canvas id="worldCv"></canvas>
+   <div id="warn" class="warn" hidden></div><div id="toast" class="toast"></div>
+   <aside id="inspector" class="insp" hidden></aside></div>
+  <aside class="side">
+   <nav class="tabs" id="tabs"><button data-t="ctl" class="on">Controls</button><button data-t="why">Why?</button><button data-t="web">Food web</button><button data-t="charts">Graphs</button><button data-t="chal">Challenges</button><button data-t="log">Journal</button></nav>
+   <div class="pane on" id="p-ctl">
+    <div id="sliders"></div><h3>Cause and effect</h3><div id="chain"></div>
+    <h3>Events</h3><div id="events" class="evgrid"></div>
+    <h3>Intervene</h3><div class="row"><select id="spSel"></select><button class="btn" id="addSp">Add 10%</button><button class="btn ghost" id="remSp">Remove 10%</button></div>
+    <h3>Ecosystem status</h3><div id="stats"></div></div>
+   <div class="pane" id="p-why"><h3>Why is this happening?</h3><p class="mut">Each card compares today with 30 days ago and lists the simulation variables behind the change.</p><div id="why"></div></div>
+   <div class="pane" id="p-web"><h3>Food web</h3><p class="mut">Arrows show energy flow (eaten → eater). Click an organism.</p><svg id="web" viewBox="0 0 380 290"></svg><div id="webInfo" class="mut"></div></div>
+   <div class="pane" id="p-charts"><div class="row"><label>Range <select id="range"><option value="30">30 days</option><option value="90">90 days</option><option value="365" selected>1 year</option><option value="99999">All</option></select></label></div>
+    <div class="cbox"><canvas id="c1"></canvas></div><div class="cbox"><canvas id="c2"></canvas></div><div class="cbox"><canvas id="c3"></canvas></div><div class="cbox"><canvas id="c4"></canvas></div><div class="cbox" id="c5box"><canvas id="c5"></canvas></div></div>
+   <div class="pane" id="p-chal"><h3>Challenge mode</h3><div id="chals"></div></div>
+   <div class="pane" id="p-log"><h3>Event journal</h3><div id="journal"></div></div>
+  </aside>
+ </main>
+</section>
+<script src="js/data.js"></script><script src="js/model.js"></script><script src="js/explain.js"></script>
+<script src="js/earth.js"></script><script src="js/animals.js"></script><script src="js/plants.js"></script><script src="js/world.js"></script><script src="js/charts.js"></script><script src="js/main.js"></script>
+</body></html>
